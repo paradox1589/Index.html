@@ -1,1 +1,372 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 • Warm Wishes from Manaj Das</title>
+  <meta name="description" content="Happy New Year 2027! Open in your browser, enter your name, and unlock a lighthearted joke and fresh wish from Manaj Das." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg1: #070b14;
+      --bg2: #181136;
+      --gold: #f5c451;
+      --cyan: #2ce6d1;
+      --coral: #ff758f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1f1647 0%, var(--bg1) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 24px 22px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sound-toggle[aria-pressed="true"] {
+      color: var(--cyan);
+      border-color: rgba(44, 230, 209, 0.45);
+      background: rgba(44, 230, 209, 0.12);
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--text);
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    input:focus { border-color: var(--cyan); }
+    button.action {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    button.action:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--coral));
+      color: #090d16;
+    }
+    .result {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(44, 230, 209, 0.3);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--cyan);
+      background: rgba(44, 230, 209, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .joke {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #fef08a;
+      margin: 12px 0;
+    }
+    .wish {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .sign {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+      margin-bottom: 14px;
+    }
+    .row { display: flex; gap: 10px; }
+    .btn-sec {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 14px;
+      padding: 11px;
+    }
+    .toast {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--cyan);
+      min-height: 18px;
+      text-align: center;
+    }
+    canvas.confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" class="confetti"></canvas>
+  <main class="card">
+    <div class="topbar">
+      <div class="pill">✨ হ্যাপি নিউ ইয়ার ২০২৭ • মনোজ দাসের তরফ থেকে</div>
+      <button id="soundBtn" type="button" class="sound-toggle" aria-pressed="false" aria-label="Toggle chime sound">
+        <span id="soundIcon">🔇</span>
+        <span id="soundLabel">Muted</span>
+      </button>
+    </div>
 
+    <h1>হ্যাপি নিউ ইয়ার ২০২৭!</h1>
+    <p class="sub">নিজের নামটা লেখো—দেখি ২০২৭ তোমার জন্য কোন ভাইব, ছোট্ট জোক আর ফ্রেশ উইশ নিয়ে এসেছে।</p>
+
+    <form id="vibeForm">
+      <input id="nameInput" type="text" placeholder="তোমার নাম লেখো (যেমন: রাহুল / Ananya)" autocomplete="off" required />
+      <button class="action btn-primary" type="submit">আমার ২০২৭ সারপ্রাইজ দেখো 🎉</button>
+    </form>
+
+    <section id="resultBox" class="result" aria-live="polite">
+      <div id="badge" class="badge"></div>
+      <h2 id="greeting" style="font-size:20px;"></h2>
+      <p id="joke" class="joke"></p>
+      <p id="wish" class="wish"></p>
+      <div class="sign">উষ্ণ শুভেচ্ছান্তে, <strong>মনোজ দাস</strong> • Happy New Year 2027</div>
+      <div class="row">
+        <button id="copyBtn" type="button" class="action btn-sec">কপি করো</button>
+        <button id="resetBtn" type="button" class="action btn-sec">অন্য নাম</button>
+      </div>
+      <div id="toast" class="toast"></div>
+    </section>
+  </main>
+
+  <script>
+    const PACKS = [
+      {
+        tag: "Chill Master • চিল ভাইব",
+        joke: "জোক: ২০২৭-এ আমার ডায়েট আর তোমার ব্যাংক ব্যালেন্স—দুটোই খুব স্লো মোশনে বাড়বে, কিন্তু হাসি থাকবে ফুল স্পিডে!",
+        wish: "কোনো বাড়তি প্যারা ছাড়াই কাটুক ২০২৭। মন থাকুক হালকা, চা/কফি থাকুক গরম।"
+      },
+      {
+        tag: "Main Character • মেইন ক্যারেক্টার",
+        joke: "জোক: নতুন বছরে শপথ নিয়েছিলাম আর রাত জাগবো না... তারপর মনে হলো, কাল থেকে শুরু করি!",
+        wish: "এই বছর তোমার সব প্ল্যান ঠিক সময়ে ক্লিক করুক—নতুন শুরু হোক দারুণ আত্মবিশ্বাসে।"
+      },
+      {
+        tag: "Soft Reset • ফ্রেশ রিস্টার্ট",
+        joke: "জোক: পুরোনো বছরের দুঃখগুলোকে বললাম 'বাই', আর অ্যালার্মকে বললাম 'তুই একটু রেস্ট নে'!",
+        wish: "২০২৭ হোক একদম ফ্রেশ রিস্টার্ট—ভালো মানুষ, ভালো মুহূর্ত আর শান্তির ঘুম।"
+      },
+      {
+        tag: "Lucky Chaos • লাকি ভাইবস",
+        joke: "জোক: ২০২৭-এর একটাই নিয়ম—বাজেট যাই হোক, মোমো বা বিরিয়ানির প্ল্যানে কোনো কম্প্রোমাইজ নেই!",
+        wish: "হঠাৎ আসা ভালো খবর আর মিষ্টি সারপ্রাইজে ভরে উঠুক তোমার পুরো বছর।"
+      },
+      {
+        tag: "Wi-Fi & Peace • স্মুথ কানেকশন",
+        joke: "জোক: ২০২৭-এ চাই শুধু একটাই আপডেট—নেটওয়ার্ক যেন কখনো 'No Internet' না বলে, আর মুড যেন সবসময় ফুল সিগন্যালে থাকে!",
+        wish: "জীবনের সব কানেকশন থাকুক পরিষ্কার, আর অপ্রয়োজনীয় নোটিফিকেশনগুলো থাকুক সাইলেন্টে।"
+      },
+      {
+        tag: "Overthinker Detox • নো টেনশন",
+        joke: "জোক: ২০২৭-এ দুপুর ৩টার অদ্ভুত চিন্তাগুলোকে বললাম—'ভাই, আজ ছুটি, পরের বছর এসো!'",
+        wish: "কম ভাবনা, বেশি হাসি আর নিজের জন্য কিছুটা নিরিবিলি সময়—এটাই হোক তোমার ২০২৭।"
+      },
+      {
+        tag: "Snack Economist • ফুডি ভাইব",
+        joke: "জোক: নতুন বছরে ঠিক করেছি 'একটুখানি খাব'—তারপর পুরো প্লেটটাই প্রমাণ করলো আমি কতটা কমিটেড!",
+        wish: "প্রতিটি ছোট ট্রিট, আড্ডা আর মিষ্টি মুহূর্তে জমুক ২০২৭-এর সেরা স্মৃতি।"
+      },
+      {
+        tag: "Plot Twist VIP • সারপ্রাইজ মোড",
+        joke: "জোক: ২০২৭-এর ক্যালেন্ডার দেখে মনে হচ্ছে—'কাজ কম, ঘুরাঘুরি বেশি' পাতাটা কেউ আঠা দিয়ে আটকে রেখেছে!",
+        wish: "ভালো সব প্লট টুইস্ট আর দারুণ কিছু শুরুর গল্প লেখা হোক তোমার এই নতুন বছরে।"
+      }
+    ];
+
+    let soundEnabled = false;
+    let audioCtx = null;
+
+    const soundBtn = document.getElementById("soundBtn");
+    const soundIcon = document.getElementById("soundIcon");
+    const soundLabel = document.getElementById("soundLabel");
+
+    function playChime() {
+      if (!soundEnabled) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.07, now + i * 0.08 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.48);
+      });
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+      soundIcon.textContent = soundEnabled ? "🔔" : "🔇";
+      soundLabel.textContent = soundEnabled ? "Chime On" : "Muted";
+      if (soundEnabled) playChime();
+    });
+
+    function hashName(str) {
+      const clean = str.trim().toLowerCase().replace(/\s+/g, " ");
+      let h = 0;
+      for (let i = 0; i < clean.length; i++) {
+        h = (h * 31 + clean.charCodeAt(i)) >>> 0;
+      }
+      return { clean, idx: h % PACKS.length };
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#f5c451", "#2ce6d1", "#ff758f", "#a78bfa"];
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 4 + Math.random() * 5,
+        vy: 2.5 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+        });
+        frames++;
+        if (frames < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    const form = document.getElementById("vibeForm");
+    const input = document.getElementById("nameInput");
+    const resultBox = document.getElementById("resultBox");
+    const toast = document.getElementById("toast");
+    let lastShareText = "";
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = input.value.trim();
+      if (!raw) return;
+      const { idx } = hashName(raw);
+      const pack = PACKS[idx];
+
+      document.getElementById("badge").textContent = pack.tag;
+      document.getElementById("greeting").textContent = `হ্যাপি নিউ ইয়ার, ${raw}!`;
+      document.getElementById("joke").textContent = pack.joke;
+      document.getElementById("wish").textContent = pack.wish;
+
+      lastShareText = `হ্যাপি নিউ ইয়ার, ${raw}! 🎉\n${pack.joke}\n${pack.wish}\n— মনোজ দাসের তরফ থেকে`;
+      resultBox.style.display = "block";
+      toast.textContent = "";
+      launchConfetti();
+      playChime();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      if (!lastShareText) return;
+      await navigator.clipboard.writeText(lastShareText);
+      toast.textContent = "কপি হয়ে গেছে! এবার হোয়াটসঅ্যাপে পেস্ট করতে পারো।";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      input.value = "";
+      resultBox.style.display = "none";
+      toast.textContent = "";
+      input.focus();
+    });
+  </script>
+</body>
+</html>
