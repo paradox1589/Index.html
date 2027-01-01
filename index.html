@@ -409,7 +409,7 @@
       <p class="sub">
         নিজের নামটা লেখো—নতুন পেজে গিয়ে দেখে নাও তোমার ২০২৭-এর স্পেশাল জোক, ভয়েস প্লেয়ার আর লাকি হুইল!
       </p>
-      <form id="vibeForm">
+      <form id="vibeForm" action="javascript:void(0)" novalidate>
         <input
           id="nameInput"
           type="text"
@@ -418,7 +418,7 @@
           autocomplete="name"
           required
         />
-        <button class="action btn-primary" type="submit">
+        <button id="submitBtn" class="action btn-primary" type="submit">
           আমার ২০২৭ সারপ্রাইজ দেখো 🎉
         </button>
       </form>
@@ -534,57 +534,79 @@
     let spinTimer = null;
     let tickTimer = null;
 
+    function syncSoundUI() {
+      const btn = $("soundBtn");
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(soundEnabled));
+      $("soundIcon").textContent = soundEnabled ? "🔔" : "🔇";
+      $("soundLabel").textContent = soundEnabled ? "Sound On" : "Muted";
+    }
+
     function initAudio() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) audioCtx = new AudioContextClass();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return null;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      } catch (_) {
+        return null;
+      }
     }
 
     function playChime() {
       if (!soundEnabled) return;
-      initAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const start = now + i * 0.08;
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.exponentialRampToValueAtTime(0.07, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(start);
-        osc.stop(start + 0.48);
-      });
+      const ctx = initAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + i * 0.08;
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.07, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.48);
+        });
+      } catch (_) {}
     }
 
     function playTick() {
       if (!soundEnabled) return;
-      initAudio();
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(880, now);
-      gain.gain.setValueAtTime(0.035, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.045);
+      const ctx = initAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      } catch (_) {}
     }
 
-    $("soundBtn").addEventListener("click", () => {
+    $("soundBtn").addEventListener("click", (e) => {
+      e.preventDefault();
       soundEnabled = !soundEnabled;
-      $("soundBtn").setAttribute("aria-pressed", String(soundEnabled));
-      $("soundIcon").textContent = soundEnabled ? "🔔" : "🔇";
-      $("soundLabel").textContent = soundEnabled ? "Sound On" : "Muted";
-      if (soundEnabled) playChime();
+      syncSoundUI();
+      if (soundEnabled) {
+        playChime();
+      } else if (audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
+      }
     });
 
     const hasSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
@@ -600,7 +622,9 @@
     }
 
     function stopVoice() {
-      if (hasSpeech) window.speechSynthesis.cancel();
+      if (hasSpeech) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
       $("voiceToggleBtn").textContent = "▶️ জোকটি শুনুন";
       $("voiceStatus").textContent = "";
     }
@@ -611,33 +635,37 @@
         $("voiceStatus").textContent = "এই ব্রাউজারে ভয়েস সাপোর্ট নেই।";
         return;
       }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(
-        `${currentUserName}-এর জন্য নতুন বছরের জোক। ${currentPack.joke}`
-      );
-      const bnVoice = pickBengaliVoice();
-      if (bnVoice) {
-        utter.voice = bnVoice;
-        utter.lang = bnVoice.lang;
-      } else {
-        utter.lang = "bn-IN";
-        $("voiceStatus").textContent = "ফোনে বাংলা ভয়েস না থাকলে ডিফল্ট ভয়েসে পড়া হতে পারে।";
-      }
-      utter.rate = 0.92;
-      utter.pitch = 1.12;
-      utter.onstart = () => {
-        $("voiceToggleBtn").textContent = "⏸️ পজ করুন";
-        $("voiceStatus").textContent = "জোকটি বলা হচ্ছে...";
-      };
-      utter.onend = () => {
-        $("voiceToggleBtn").textContent = "🔁 আবার শুনুন";
-        $("voiceStatus").textContent = "শোনা শেষ!";
-      };
-      utter.onerror = () => {
-        $("voiceToggleBtn").textContent = "▶️ জোকটি শুনুন";
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(
+          `${currentUserName}-এর জন্য নতুন বছরের জোক। ${currentPack.joke}`
+        );
+        const bnVoice = pickBengaliVoice();
+        if (bnVoice) {
+          utter.voice = bnVoice;
+          utter.lang = bnVoice.lang;
+        } else {
+          utter.lang = "bn-IN";
+          $("voiceStatus").textContent = "ফোনে বাংলা ভয়েস না থাকলে ডিফল্ট ভয়েসে পড়া হতে পারে।";
+        }
+        utter.rate = 0.92;
+        utter.pitch = 1.12;
+        utter.onstart = () => {
+          $("voiceToggleBtn").textContent = "⏸️ পজ করুন";
+          $("voiceStatus").textContent = "জোকটি বলা হচ্ছে...";
+        };
+        utter.onend = () => {
+          $("voiceToggleBtn").textContent = "🔁 আবার শুনুন";
+          $("voiceStatus").textContent = "শোনা শেষ!";
+        };
+        utter.onerror = () => {
+          $("voiceToggleBtn").textContent = "▶️ জোকটি শুনুন";
+          $("voiceStatus").textContent = "ভয়েস প্লে করা যায়নি।";
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
         $("voiceStatus").textContent = "ভয়েস প্লে করা যায়নি।";
-      };
-      window.speechSynthesis.speak(utter);
+      }
     }
 
     $("voiceToggleBtn").addEventListener("click", () => {
@@ -679,32 +707,4 @@
         wCtx.beginPath();
         wCtx.moveTo(cx, cy);
         wCtx.arc(cx, cy, radius, start, end);
-        wCtx.fillStyle = item.color;
-        wCtx.fill();
-        wCtx.lineWidth = 4;
-        wCtx.strokeStyle = "#0f172a";
-        wCtx.stroke();
-
-        wCtx.save();
-        wCtx.translate(cx, cy);
-        wCtx.rotate(start + arc / 2);
-        wCtx.textAlign = "right";
-        wCtx.fillStyle = "#090d16";
-        wCtx.font = "bold 26px 'Hind Siliguri', sans-serif";
-        wCtx.fillText(item.label, radius - 26, 9);
-        wCtx.restore();
-      });
-
-      wCtx.beginPath();
-      wCtx.arc(cx, cy, 38, 0, 2 * Math.PI);
-      wCtx.fillStyle = "#0f172a";
-      wCtx.fill();
-      wCtx.lineWidth = 6;
-      wCtx.strokeStyle = "#f5c451";
-      wCtx.stroke();
-    }
-    drawWheel();
-
-    function resetWheel() {
-      clearTimeout(spinTimer);
-      
+        wCtx.fillStyle = item.co
