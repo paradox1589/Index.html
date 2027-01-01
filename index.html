@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy New Year 2027 • Warm Wishes from Manaj Das</title>
-  <meta name="description" content="Happy New Year 2027! Open in your browser, enter your name, and unlock a lighthearted joke and fresh wish from Manaj Das." />
+  <meta name="description" content="Happy New Year 2027! Open in your browser, enter your name, unlock a joke, and spin the wheel to see what you will buy in 2027!" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg1: #070b14;
-      --bg2: #181136;
       --gold: #f5c451;
       --cyan: #2ce6d1;
       --coral: #ff758f;
@@ -27,34 +26,48 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       overflow-x: hidden;
     }
     .card {
       width: 100%;
       max-width: 440px;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.8);
       backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 24px;
-      padding: 24px 22px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 22px 20px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .pill {
       display: inline-block;
-      font-size: 12.5px;
+      font-size: 12px;
       padding: 6px 12px;
       border-radius: 999px;
       background: rgba(245, 196, 81, 0.14);
       color: var(--gold);
       border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
     }
     .sound-toggle {
       display: inline-flex;
@@ -76,6 +89,19 @@
       border-color: rgba(44, 230, 209, 0.45);
       background: rgba(44, 230, 209, 0.12);
     }
+
+    /* Page View Transitions */
+    .view {
+      animation: fadeSlide 0.35s ease forwards;
+    }
+    .hidden {
+      display: none !important;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     h1 {
       font-size: 26px;
       line-height: 1.25;
@@ -112,18 +138,13 @@
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
     button.action:active { transform: scale(0.98); }
+    button.action:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--gold), var(--coral));
       color: #090d16;
     }
-    .result {
-      display: none;
-      margin-top: 20px;
-      padding: 20px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(44, 230, 209, 0.3);
-    }
+
+    /* Page 2: Surprise & Wheel */
     .badge {
       display: inline-block;
       font-size: 12px;
@@ -131,40 +152,107 @@
       background: rgba(44, 230, 209, 0.12);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .joke-box {
+      padding: 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(44, 230, 209, 0.25);
+      margin-bottom: 16px;
     }
     .joke {
       font-size: 15px;
-      line-height: 1.65;
+      line-height: 1.6;
       color: #fef08a;
-      margin: 12px 0;
+      margin: 8px 0;
     }
     .wish {
-      font-size: 14.5px;
-      line-height: 1.65;
+      font-size: 14px;
+      line-height: 1.6;
       color: var(--text);
+    }
+
+    /* Spinning Wheel Section */
+    .wheel-section {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .wheel-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .wheel-sub {
+      font-size: 12.5px;
+      color: var(--muted);
       margin-bottom: 14px;
     }
+    .wheel-wrapper {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 14px;
+    }
+    .pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 22px solid #ffffff;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
+      z-index: 10;
+    }
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid rgba(245, 196, 81, 0.7);
+      box-shadow: 0 0 25px rgba(245, 196, 81, 0.25);
+      transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.2, 1);
+    }
+    .spin-btn {
+      background: linear-gradient(135deg, #2ce6d1, #3b82f6);
+      color: #06101d;
+      padding: 11px 16px;
+      font-size: 14.5px;
+      margin-bottom: 8px;
+    }
+    .prize-result {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fef08a;
+      min-height: 24px;
+      margin-top: 6px;
+    }
+
     .sign {
       font-size: 13px;
       color: var(--muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 10px;
-      margin-bottom: 14px;
+      text-align: center;
+      margin-bottom: 12px;
     }
     .row { display: flex; gap: 10px; }
+    .btn-wa {
+      background: #25D366;
+      color: #062110;
+      font-size: 14px;
+      padding: 12px 10px;
+    }
     .btn-sec {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: var(--text);
       font-size: 14px;
-      padding: 11px;
-    }
-    .toast {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--cyan);
-      min-height: 18px;
-      text-align: center;
+      padding: 12px 10px;
     }
     canvas.confetti {
       position: fixed;
@@ -176,34 +264,56 @@
 </head>
 <body>
   <canvas id="confetti" class="confetti"></canvas>
+
   <main class="card">
+    <!-- Top Header -->
     <div class="topbar">
-      <div class="pill">✨ হ্যাপি নিউ ইয়ার ২০২৭ • মনোজ দাসের তরফ থেকে</div>
-      <button id="soundBtn" type="button" class="sound-toggle" aria-pressed="false" aria-label="Toggle chime sound">
-        <span id="soundIcon">🔇</span>
-        <span id="soundLabel">Muted</span>
+      <div id="topLeftBadge" class="pill">✨ হ্যাপি নিউ ইয়ার ২০২৭ • মনোজ দাস</div>
+      <button id="backBtn" type="button" class="back-btn hidden">← ফিরে যাও</button>
+      <button id="soundBtn" type="button" class="sound-toggle" aria-pressed="true" aria-label="Toggle chime sound">
+        <span id="soundIcon">🔔</span>
+        <span id="soundLabel">Sound On</span>
       </button>
     </div>
 
-    <h1>হ্যাপি নিউ ইয়ার ২০২৭!</h1>
-    <p class="sub">নিজের নামটা লেখো—দেখি ২০২৭ তোমার জন্য কোন ভাইব, ছোট্ট জোক আর ফ্রেশ উইশ নিয়ে এসেছে।</p>
+    <!-- PAGE 1: Name Entry Screen -->
+    <section id="entryPage" class="view">
+      <h1>হ্যাপি নিউ ইয়ার ২০২৭!</h1>
+      <p class="sub">নিজের নামটা লেখো—নতুন পেজে গিয়ে দেখে নাও তোমার ২০২৭-এর স্পেশাল জোক আর লাকি হুইলে কী কিনতে চলেছো!</p>
 
-    <form id="vibeForm">
-      <input id="nameInput" type="text" placeholder="তোমার নাম লেখো (যেমন: রাহুল / Ananya)" autocomplete="off" required />
-      <button class="action btn-primary" type="submit">আমার ২০২৭ সারপ্রাইজ দেখো 🎉</button>
-    </form>
+      <form id="vibeForm">
+        <input id="nameInput" type="text" placeholder="তোমার নাম লেখো (যেমন: রাহুল / Ananya)" autocomplete="off" required />
+        <button class="action btn-primary" type="submit">আমার ২০২৭ সারপ্রাইজ দেখো 🎉</button>
+      </form>
+    </section>
 
-    <section id="resultBox" class="result" aria-live="polite">
-      <div id="badge" class="badge"></div>
-      <h2 id="greeting" style="font-size:20px;"></h2>
-      <p id="joke" class="joke"></p>
-      <p id="wish" class="wish"></p>
-      <div class="sign">উষ্ণ শুভেচ্ছান্তে, <strong>মনোজ দাস</strong> • Happy New Year 2027</div>
-      <div class="row">
-        <button id="copyBtn" type="button" class="action btn-sec">কপি করো</button>
-        <button id="resetBtn" type="button" class="action btn-sec">অন্য নাম</button>
+    <!-- PAGE 2: Fresh Surprise & Spinning Wheel Page -->
+    <section id="surprisePage" class="view hidden" aria-live="polite">
+      <div class="joke-box">
+        <div id="badge" class="badge"></div>
+        <h2 id="greeting" style="font-size:21px;"></h2>
+        <p id="joke" class="joke"></p>
+        <p id="wish" class="wish"></p>
       </div>
-      <div id="toast" class="toast"></div>
+
+      <!-- 2027 Buying Prediction Spinning Wheel -->
+      <div class="wheel-section">
+        <div class="wheel-title">🎡 ২০২৭-এ তুমি কী কিনবে?</div>
+        <div class="wheel-sub">চাকাটা ঘুরিয়ে দেখে নাও তোমার ভাগ্যে কী আছে!</div>
+        <div class="wheel-wrapper">
+          <div class="pointer"></div>
+          <canvas id="wheelCanvas" width="300" height="300"></canvas>
+        </div>
+        <button id="spinBtn" type="button" class="action spin-btn">চাকা ঘোরাও (Spin) 🎯</button>
+        <div id="prizeResult" class="prize-result"></div>
+      </div>
+
+      <div class="sign">উষ্ণ শুভেচ্ছান্তে, <strong>মনোজ দাস</strong> • Happy New Year 2027</div>
+
+      <div class="row">
+        <button id="waShareBtn" type="button" class="action btn-wa">হোয়াটসঅ্যাপে পাঠাও 💬</button>
+        <button id="retryBtn" type="button" class="action btn-sec">আবার চেষ্টা করো 🔄</button>
+      </div>
     </section>
   </main>
 
@@ -251,20 +361,40 @@
       }
     ];
 
-    let soundEnabled = false;
+    const WHEEL_ITEMS = [
+      { label: "🏍️ স্বপ্নের বাইক", color: "#ff758f" },
+      { label: "🚗 নতুন গাড়ি", color: "#f5c451" },
+      { label: "🏠 নিজের বাড়ি", color: "#2ce6d1" },
+      { label: "📱 নতুন iPhone", color: "#a78bfa" },
+      { label: "✈️ বিদেশ ট্রিপ", color: "#38bdf8" },
+      { label: "💻 গেমিং ল্যাপটপ", color: "#fb923c" },
+      { label: "👑 সোনার চেন", color: "#facc15" },
+      { label: "🥟 ফুল বিরিয়ানি", color: "#4ade80" }
+    ];
+
+    let soundEnabled = true;
     let audioCtx = null;
+    let currentUserName = "";
+    let currentPack = null;
+    let wonPrize = "";
+    let currentRotation = 0;
+    let isSpinning = false;
 
     const soundBtn = document.getElementById("soundBtn");
     const soundIcon = document.getElementById("soundIcon");
     const soundLabel = document.getElementById("soundLabel");
 
-    function playChime() {
-      if (!soundEnabled) return;
+    function initAudio() {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
       if (!audioCtx) audioCtx = new AudioContextClass();
       if (audioCtx.state === "suspended") audioCtx.resume();
+    }
 
+    function playChime() {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const notes = [523.25, 659.25, 783.99, 1046.5];
       notes.forEach((freq, i) => {
@@ -282,12 +412,112 @@
       });
     }
 
+    function playTick() {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(880, now);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    }
+
     soundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       soundBtn.setAttribute("aria-pressed", String(soundEnabled));
       soundIcon.textContent = soundEnabled ? "🔔" : "🔇";
-      soundLabel.textContent = soundEnabled ? "Chime On" : "Muted";
+      soundLabel.textContent = soundEnabled ? "Sound On" : "Muted";
       if (soundEnabled) playChime();
+    });
+
+    // Draw Spinning Wheel
+    const wheelCanvas = document.getElementById("wheelCanvas");
+    const wCtx = wheelCanvas.getContext("2d");
+
+    function drawWheel() {
+      const cx = wheelCanvas.width / 2;
+      const cy = wheelCanvas.height / 2;
+      const radius = cx - 4;
+      const arc = (2 * Math.PI) / WHEEL_ITEMS.length;
+
+      WHEEL_ITEMS.forEach((item, i) => {
+        const startAngle = i * arc - Math.PI / 2;
+        const endAngle = startAngle + arc;
+
+        wCtx.beginPath();
+        wCtx.moveTo(cx, cy);
+        wCtx.arc(cx, cy, radius, startAngle, endAngle);
+        wCtx.fillStyle = item.color;
+        wCtx.fill();
+        wCtx.lineWidth = 2;
+        wCtx.strokeStyle = "#0f172a";
+        wCtx.stroke();
+
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(startAngle + arc / 2);
+        wCtx.textAlign = "right";
+        wCtx.fillStyle = "#090d16";
+        wCtx.font = "bold 13px 'Hind Siliguri', sans-serif";
+        wCtx.fillText(item.label, radius - 14, 5);
+        wCtx.restore();
+      });
+
+      // Center Hub
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, 20, 0, 2 * Math.PI);
+      wCtx.fillStyle = "#0f172a";
+      wCtx.fill();
+      wCtx.lineWidth = 3;
+      wCtx.strokeStyle = "#f5c451";
+      wCtx.stroke();
+    }
+    drawWheel();
+
+    // Spin Logic
+    const spinBtn = document.getElementById("spinBtn");
+    const prizeResult = document.getElementById("prizeResult");
+
+    spinBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      prizeResult.textContent = "চাকা ঘুরছে... দেখা যাক কী ওঠে! 🎲";
+
+      const sliceDeg = 360 / WHEEL_ITEMS.length;
+      const winningIndex = Math.floor(Math.random() * WHEEL_ITEMS.length);
+      const targetAngle = 360 - (winningIndex * sliceDeg + sliceDeg / 2);
+      const extraSpins = 360 * 6;
+      const normalizedCurrent = currentRotation % 360;
+      const delta = extraSpins + ((targetAngle - normalizedCurrent + 360) % 360);
+
+      currentRotation += delta;
+      wheelCanvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      // Ticking audio effect during spin
+      let ticks = 0;
+      const tickInterval = setInterval(() => {
+        playTick();
+        ticks++;
+        if (ticks > 22) clearInterval(tickInterval);
+      }, 170);
+
+      setTimeout(() => {
+        isSpinning = false;
+        spinBtn.disabled = false;
+        spinBtn.textContent = "আবার ঘোরাও 🔁";
+        wonPrize = WHEEL_ITEMS[winningIndex].label;
+        prizeResult.textContent = `🎉 অভিনন্দন! ২০২৭-এ তুমি কিনবে: ${wonPrize}`;
+        launchConfetti();
+        playChime();
+      }, 4250);
     });
 
     function hashName(str) {
@@ -296,7 +526,7 @@
       for (let i = 0; i < clean.length; i++) {
         h = (h * 31 + clean.charCodeAt(i)) >>> 0;
       }
-      return { clean, idx: h % PACKS.length };
+      return idx = h % PACKS.length;
     }
 
     function launchConfetti() {
@@ -306,7 +536,7 @@
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       const colors = ["#f5c451", "#2ce6d1", "#ff758f", "#a78bfa"];
-      const pieces = Array.from({ length: 75 }, () => ({
+      const pieces = Array.from({ length: 85 }, () => ({
         x: Math.random() * canvas.width,
         y: -20 - Math.random() * 120,
         r: 4 + Math.random() * 5,
@@ -330,43 +560,55 @@
       draw();
     }
 
+    // Navigation between Page 1 and Page 2
+    const entryPage = document.getElementById("entryPage");
+    const surprisePage = document.getElementById("surprisePage");
+    const topLeftBadge = document.getElementById("topLeftBadge");
+    const backBtn = document.getElementById("backBtn");
     const form = document.getElementById("vibeForm");
     const input = document.getElementById("nameInput");
-    const resultBox = document.getElementById("resultBox");
-    const toast = document.getElementById("toast");
-    let lastShareText = "";
+
+    function showPage(page) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (page === "surprise") {
+        entryPage.classList.add("hidden");
+        surprisePage.classList.remove("hidden");
+        topLeftBadge.classList.add("hidden");
+        backBtn.classList.remove("hidden");
+      } else {
+        surprisePage.classList.add("hidden");
+        entryPage.classList.remove("hidden");
+        backBtn.classList.add("hidden");
+        topLeftBadge.classList.remove("hidden");
+      }
+    }
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const raw = input.value.trim();
       if (!raw) return;
-      const { idx } = hashName(raw);
-      const pack = PACKS[idx];
 
-      document.getElementById("badge").textContent = pack.tag;
+      currentUserName = raw;
+      currentPack = PACKS[hashName(raw)];
+      wonPrize = "";
+      prizeResult.textContent = "";
+      spinBtn.textContent = "চাকা ঘোরাও (Spin) 🎯";
+
+      document.getElementById("badge").textContent = currentPack.tag;
       document.getElementById("greeting").textContent = `হ্যাপি নিউ ইয়ার, ${raw}!`;
-      document.getElementById("joke").textContent = pack.joke;
-      document.getElementById("wish").textContent = pack.wish;
+      document.getElementById("joke").textContent = currentPack.joke;
+      document.getElementById("wish").textContent = currentPack.wish;
 
-      lastShareText = `হ্যাপি নিউ ইয়ার, ${raw}! 🎉\n${pack.joke}\n${pack.wish}\n— মনোজ দাসের তরফ থেকে`;
-      resultBox.style.display = "block";
-      toast.textContent = "";
+      showPage("surprise");
       launchConfetti();
       playChime();
     });
 
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      if (!lastShareText) return;
-      await navigator.clipboard.writeText(lastShareText);
-      toast.textContent = "কপি হয়ে গেছে! এবার হোয়াটসঅ্যাপে পেস্ট করতে পারো।";
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
+    function goBack() {
       input.value = "";
-      resultBox.style.display = "none";
-      toast.textContent = "";
+      showPage("entry");
       input.focus();
-    });
-  </script>
-</body>
-</html>
+    }
+
+    backBtn.addEventListener("click", goBack);
+    document.getElementBy
