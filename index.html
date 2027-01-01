@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -317,6 +316,7 @@
       border: 4px solid rgba(245, 196, 81, 0.75);
       box-shadow: 0 0 25px rgba(245, 196, 81, 0.25);
       display: block;
+      transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.2, 1);
     }
 
     .spin-btn {
@@ -372,35 +372,16 @@
     }
 
     @media (max-width: 380px) {
-      .card {
-        padding: 20px 15px;
-      }
-
-      h1 {
-        font-size: 28px;
-      }
-
-      .topbar {
-        align-items: flex-start;
-      }
-
-      .pill {
-        max-width: 100%;
-      }
-
-      .row {
-        flex-direction: column;
-      }
-
-      .voice-controls {
-        align-items: stretch;
-      }
+      .card { padding: 20px 15px; }
+      h1 { font-size: 28px; }
+      .topbar { align-items: flex-start; }
+      .pill { max-width: 100%; }
+      .row { flex-direction: column; }
+      .voice-controls { align-items: stretch; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
@@ -410,20 +391,12 @@
 </head>
 
 <body>
-
   <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
 
   <main class="card">
-
     <div class="topbar">
-      <div id="topLeftBadge" class="pill">
-        ✨ হ্যাপি নিউ ইয়ার ২০২৭ • মনোজ দাস
-      </div>
-
-      <button id="backBtn" type="button" class="back-btn hidden">
-        ← ফিরে যাও
-      </button>
-
+      <div id="topLeftBadge" class="pill">✨ হ্যাপি নিউ ইয়ার ২০২৭ • মনোজ দাস</div>
+      <button id="backBtn" type="button" class="back-btn hidden">← ফিরে যাও</button>
       <button id="soundBtn" type="button" class="sound-toggle" aria-pressed="true">
         <span id="soundIcon">🔔</span>
         <span id="soundLabel">Sound On</span>
@@ -431,17 +404,12 @@
     </div>
 
     <!-- PAGE 1 -->
-
     <section id="entryPage" class="view">
-
       <h1>হ্যাপি নিউ ইয়ার ২০২৭!</h1>
-
       <p class="sub">
         নিজের নামটা লেখো—নতুন পেজে গিয়ে দেখে নাও তোমার ২০২৭-এর স্পেশাল জোক, ভয়েস প্লেয়ার আর লাকি হুইল!
       </p>
-
       <form id="vibeForm">
-
         <input
           id="nameInput"
           type="text"
@@ -450,84 +418,40 @@
           autocomplete="name"
           required
         />
-
         <button class="action btn-primary" type="submit">
           আমার ২০২৭ সারপ্রাইজ দেখো 🎉
         </button>
-
       </form>
-
     </section>
 
     <!-- PAGE 2 -->
-
     <section id="surprisePage" class="view hidden" aria-live="polite">
-
       <div class="joke-box">
-
         <div id="badge" class="badge"></div>
-
         <h2 id="greeting"></h2>
-
         <p id="joke" class="joke"></p>
-
         <p id="wish" class="wish"></p>
 
         <div class="voice-box">
-
-          <div class="voice-prompt">
-            জোকটি শুনতে নিচের প্লে বাটনে চাপুন:
-          </div>
-
+          <div class="voice-prompt">জোকটি শুনতে নিচের প্লে বাটনে চাপুন:</div>
           <div class="voice-controls">
-
-            <button id="voiceToggleBtn" type="button" class="btn-voice">
-              ▶️ জোকটি শুনুন
-            </button>
-
-            <button id="voiceStopBtn" type="button" class="btn-stop">
-              ⏹️ বন্ধ
-            </button>
-
+            <button id="voiceToggleBtn" type="button" class="btn-voice">▶️ জোকটি শুনুন</button>
+            <button id="voiceStopBtn" type="button" class="btn-stop">⏹️ বন্ধ</button>
           </div>
-
           <div id="voiceStatus" class="voice-status" role="status"></div>
-
         </div>
-
       </div>
 
       <!-- LUCKY WHEEL -->
-
       <div class="wheel-section">
-
-        <div class="wheel-title">
-          🎡 ২০২৭-এ তুমি কী কিনবে?
-        </div>
-
-        <div class="wheel-sub">
-          চাকাটা ঘুরিয়ে দেখে নাও তোমার ভাগ্যে কী আছে!
-        </div>
-
+        <div class="wheel-title">🎡 ২০২৭-এ তুমি কী কিনবে?</div>
+        <div class="wheel-sub">চাকাটা ঘুরিয়ে দেখে নাও তোমার ভাগ্যে কী আছে!</div>
         <div class="wheel-wrapper">
-
           <div class="pointer" aria-hidden="true"></div>
-
-          <canvas
-            id="wheelCanvas"
-            width="600"
-            height="600"
-            aria-label="লাকি হুইল">
-          </canvas>
-
+          <canvas id="wheelCanvas" width="600" height="600" aria-label="লাকি হুইল"></canvas>
         </div>
-
-        <button id="spinBtn" type="button" class="action spin-btn">
-          চাকা ঘোরাও (Spin) 🎯
-        </button>
-
+        <button id="spinBtn" type="button" class="action spin-btn">চাকা ঘোরাও (Spin) 🎯</button>
         <div id="prizeResult" class="prize-result" role="status" aria-live="polite"></div>
-
       </div>
 
       <div class="sign">
@@ -535,82 +459,59 @@
       </div>
 
       <div class="row">
-
-        <button id="waShareBtn" type="button" class="action btn-wa">
-          হোয়াটসঅ্যাপে পাঠাও 💬
-        </button>
-
-        <button id="retryBtn" type="button" class="action btn-sec">
-          আবার চেষ্টা করো 🔄
-        </button>
-
+        <button id="waShareBtn" type="button" class="action btn-wa">হোয়াটসঅ্যাপে পাঠাও 💬</button>
+        <button id="retryBtn" type="button" class="action btn-sec">আবার চেষ্টা করো 🔄</button>
       </div>
-
     </section>
-
   </main>
 
   <script>
     'use strict';
 
-    // JOKE COLLECTION
-
     const PACKS = [
-
       {
         tag: "ক্লাসিক পাঞ্চ • ক্লাসিক হাসি",
         joke: "শিক্ষক: বলো তো, নতুন বছরে সবচেয়ে দ্রুত কী বাড়ে? ছাত্র: স্যার, বয়স আর মোবাইলের চার্জ কমার গতি!",
         wish: "হ্যাপি নিউ ইয়ার ২০২৭! চার্জ আর হাসি—দুটোই ফুল থাকুক।"
       },
-
       {
         tag: "ডাক্তার স্পেশাল • ফানি",
         joke: "রোগী: ডাক্তারবাবু, ২০২৭-এ ঘুমের ওষুধ ছাড়া ঘুমাতে পারছি না! ডাক্তার: আরে ভাই, ঘড়িটা উল্টে রাখো—সকালকেই রাত ভাববে!",
         wish: "নতুন বছরে শান্তির ঘুম আর দারুণ সব সকাল হোক তোমার।"
       },
-
       {
         tag: "দোকানদারের হিসাব • হিট",
         joke: "ক্রেতা: ভাই, এই মিষ্টিটা কি একদম টাটকা? দোকানদার: দাদা, গত বছরই বানিয়েছি—এখনো এক্সপায়ার হয়নি!",
         wish: "২০২৭ হোক একদম ফ্রেশ, মিষ্টি আর লাভজনক!"
       },
-
       {
         tag: "ফোন চোরের জোক • শর্ট",
         joke: "বন্ধু: দোস্ত, তোর ফোনটা তো একদম সাইলেন্ট! আমি: হ্যাঁ, নতুন বছরে ওকে ধ্যানে বসিয়েছি—বিল এলেও নড়ে না!",
         wish: "হ্যাপি নিউ ইয়ার ২০২৭! সব টেনশন থাকুক সাইলেন্টে।"
       },
-
       {
         tag: "পরীক্ষার রেজাল্ট • হাসি",
         joke: "বাবা: কিরে, ২০২৭-এ কী করবি? ছেলে: বাবা, আগে রেজাল্টটা আসুক—তারপর ‘সারপ্রাইজ’ দেব!",
         wish: "এই বছর তোমার সব রেজাল্ট আর প্ল্যান দারুণ হোক।"
       },
-
       {
         tag: "চায়ের দোকান • ভাইব",
         joke: "একজন: ভাই, ২০২৭-এ কি ধনী হওয়া যাবে? আরেকজন: হ্যাঁ, যদি চায়ের কাপে চিনি না দিয়ে সোনা গলাতে পারিস!",
         wish: "নতুন বছরে ভাগ্যের চাকা ঘুরুক একদম সোনার মতো।"
       },
-
       {
         tag: "ভূতের জোক • কুইক",
         joke: "ভূত: আমি তোকে ভয় দেখাতে এসেছি! লোকটা: আয় ভাই, আয়—আজকাল ভুতের চেয়ে বাড়িওয়ালার ফোন বেশি ভয় ধরায়!",
         wish: "হ্যাপি নিউ ইয়ার ২০২৭! ভয় নয়, শুধু মজা আর সাহস থাকুক।"
       },
-
       {
         tag: "সেলফি এক্সপার্ট • ফানি",
         joke: "মেয়ে: কেমন লাগছে আমাকে? ছেলে: একদম ফিল্টার ছাড়া চাঁদ! মেয়ে: সত্যি? ছেলে: হ্যাঁ, চাঁদেও তো গর্ত আছে!",
         wish: "নতুন বছরে সব ছবি আর সব দিন হোক একদম পারফেক্ট!"
       }
-
     ];
 
-    // LUCKY WHEEL ITEMS
-
     const WHEEL_ITEMS = [
-
       { label: "🏍️ স্বপ্নের বাইক", color: "#ff758f" },
       { label: "🚗 নতুন গাড়ি", color: "#f5c451" },
       { label: "🏠 নিজের বাড়ি", color: "#2ce6d1" },
@@ -619,7 +520,6 @@
       { label: "💻 গেমিং ল্যাপটপ", color: "#fb923c" },
       { label: "👑 সোনার চেন", color: "#facc15" },
       { label: "🥟 ফুল বিরিয়ানি", color: "#4ade80" }
-
     ];
 
     const $ = (id) => document.getElementById(id);
@@ -631,279 +531,180 @@
     let wonPrize = "";
     let currentRotation = 0;
     let isSpinning = false;
-    let lastPackIndex = -1;
     let spinTimer = null;
     let tickTimer = null;
 
-    // AUDIO SYSTEM
-
     function initAudio() {
-
-      const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return;
-
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     }
 
     function playChime() {
-
       if (!soundEnabled) return;
-
       initAudio();
-
       if (!audioCtx) return;
-
       const now = audioCtx.currentTime;
-
       [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-
         const start = now + i * 0.08;
-
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, start);
-
         gain.gain.setValueAtTime(0.001, start);
-
-        gain.gain.exponentialRampToValueAtTime(
-          0.07,
-          start + 0.02
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-          0.0001,
-          start + 0.45
-        );
-
+        gain.gain.exponentialRampToValueAtTime(0.07, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-
         osc.start(start);
         osc.stop(start + 0.48);
-
       });
-
     }
 
     function playTick() {
-
       if (!soundEnabled) return;
-
       initAudio();
-
       if (!audioCtx) return;
-
       const now = audioCtx.currentTime;
-
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-
       osc.type = "triangle";
       osc.frequency.setValueAtTime(880, now);
-
       gain.gain.setValueAtTime(0.035, now);
-
-      gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        now + 0.04
-      );
-
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-
       osc.start(now);
       osc.stop(now + 0.045);
-
     }
 
-    // SOUND BUTTON
-
     $("soundBtn").addEventListener("click", () => {
-
       soundEnabled = !soundEnabled;
-
-      $("soundBtn").setAttribute(
-        "aria-pressed",
-        String(soundEnabled)
-      );
-
-      $("soundIcon").textContent =
-        soundEnabled ? "🔔" : "🔇";
-
-      $("soundLabel").textContent =
-        soundEnabled ? "Sound On" : "Muted";
-
+      $("soundBtn").setAttribute("aria-pressed", String(soundEnabled));
+      $("soundIcon").textContent = soundEnabled ? "🔔" : "🔇";
+      $("soundLabel").textContent = soundEnabled ? "Sound On" : "Muted";
       if (soundEnabled) playChime();
-
     });
 
-    // VOICE PLAYER
-
-    const hasSpeech =
-      "speechSynthesis" in window &&
-      "SpeechSynthesisUtterance" in window;
+    const hasSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 
     function pickBengaliVoice() {
-
       if (!hasSpeech) return null;
-
       const voices = window.speechSynthesis.getVoices() || [];
-
       return (
-        voices.find(v =>
-          v.lang && v.lang.toLowerCase().startsWith("bn-in")
-        ) ||
-        voices.find(v =>
-          v.lang && v.lang.toLowerCase().startsWith("bn")
-        ) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("bn-in")) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("bn")) ||
         null
       );
-
     }
 
     function stopVoice() {
-
-      if (hasSpeech) {
-        window.speechSynthesis.cancel();
-      }
-
+      if (hasSpeech) window.speechSynthesis.cancel();
       $("voiceToggleBtn").textContent = "▶️ জোকটি শুনুন";
       $("voiceStatus").textContent = "";
-
     }
 
     function startVoice() {
-
       if (!currentPack) return;
-
       if (!hasSpeech) {
-        $("voiceStatus").textContent =
-          "এই ব্রাউজারে ভয়েস সাপোর্ট নেই।";
+        $("voiceStatus").textContent = "এই ব্রাউজারে ভয়েস সাপোর্ট নেই।";
         return;
       }
-
       window.speechSynthesis.cancel();
-
       const utter = new SpeechSynthesisUtterance(
         `${currentUserName}-এর জন্য নতুন বছরের জোক। ${currentPack.joke}`
       );
-
       const bnVoice = pickBengaliVoice();
-
       if (bnVoice) {
-
         utter.voice = bnVoice;
         utter.lang = bnVoice.lang;
-
       } else {
-
         utter.lang = "bn-IN";
-
-        $("voiceStatus").textContent =
-          "ফোনে বাংলা ভয়েস না থাকলে ডিফল্ট ভয়েসে পড়া হতে পারে।";
-
+        $("voiceStatus").textContent = "ফোনে বাংলা ভয়েস না থাকলে ডিফল্ট ভয়েসে পড়া হতে পারে।";
       }
-
       utter.rate = 0.92;
       utter.pitch = 1.12;
-
       utter.onstart = () => {
-
         $("voiceToggleBtn").textContent = "⏸️ পজ করুন";
         $("voiceStatus").textContent = "জোকটি বলা হচ্ছে...";
-
       };
-
       utter.onend = () => {
-
         $("voiceToggleBtn").textContent = "🔁 আবার শুনুন";
         $("voiceStatus").textContent = "শোনা শেষ!";
-
       };
-
       utter.onerror = () => {
-
         $("voiceToggleBtn").textContent = "▶️ জোকটি শুনুন";
         $("voiceStatus").textContent = "ভয়েস প্লে করা যায়নি।";
-
       };
-
       window.speechSynthesis.speak(utter);
-
     }
 
     $("voiceToggleBtn").addEventListener("click", () => {
-
       if (!hasSpeech) {
-
-        $("voiceStatus").textContent =
-          "এই ব্রাউজারে ভয়েস সাপোর্ট নেই।";
-
+        $("voiceStatus").textContent = "এই ব্রাউজারে ভয়েস সাপোর্ট নেই।";
         return;
-
       }
-
-      if (
-        window.speechSynthesis.speaking &&
-        !window.speechSynthesis.paused
-      ) {
-
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
         window.speechSynthesis.pause();
-
         $("voiceToggleBtn").textContent = "▶️ চালিয়ে যান";
         $("voiceStatus").textContent = "পজ করা আছে";
-
       } else if (window.speechSynthesis.paused) {
-
         window.speechSynthesis.resume();
-
         $("voiceToggleBtn").textContent = "⏸️ পজ করুন";
         $("voiceStatus").textContent = "জোকটি বলা হচ্ছে...";
-
       } else {
-
         startVoice();
-
       }
-
     });
 
     $("voiceStopBtn").addEventListener("click", stopVoice);
-
-    // DRAW WHEEL
+    if (hasSpeech) window.speechSynthesis.onvoiceschanged = () => pickBengaliVoice();
 
     const wheelCanvas = $("wheelCanvas");
     const wCtx = wheelCanvas.getContext("2d");
 
     function drawWheel() {
-
       const cx = wheelCanvas.width / 2;
       const cy = wheelCanvas.height / 2;
-      const radius = cx - 7;
-
+      const radius = cx - 8;
       const arc = (2 * Math.PI) / WHEEL_ITEMS.length;
 
-      wCtx.clearRect(
-        0,
-        0,
-        wheelCanvas.width,
-        wheelCanvas.height
-      );
+      wCtx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
 
       WHEEL_ITEMS.forEach((item, i) => {
-
         const start = i * arc - Math.PI / 2;
         const end = start + arc;
 
-    
+        wCtx.beginPath();
+        wCtx.moveTo(cx, cy);
+        wCtx.arc(cx, cy, radius, start, end);
+        wCtx.fillStyle = item.color;
+        wCtx.fill();
+        wCtx.lineWidth = 4;
+        wCtx.strokeStyle = "#0f172a";
+        wCtx.stroke();
+
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(start + arc / 2);
+        wCtx.textAlign = "right";
+        wCtx.fillStyle = "#090d16";
+        wCtx.font = "bold 26px 'Hind Siliguri', sans-serif";
+        wCtx.fillText(item.label, radius - 26, 9);
+        wCtx.restore();
+      });
+
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, 38, 0, 2 * Math.PI);
+      wCtx.fillStyle = "#0f172a";
+      wCtx.fill();
+      wCtx.lineWidth = 6;
+      wCtx.strokeStyle = "#f5c451";
+      wCtx.stroke();
+    }
+    drawWheel();
+
+    function resetWheel() {
+      clearTimeout(spinTimer);
+      
